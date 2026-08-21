@@ -1,0 +1,65 @@
+version: "3"
+
+vars:
+  SEQ: "npx sequelize-cli"
+  SEQ_CONFIG: "--config ./config/database/config.ts --models-path ./models --seeders-path ./seeders --migrations-path ./migrations"
+  TSX_LOADER: "--import tsx"
+
+tasks:
+  dev:
+    desc: Run development server with hot reload
+    cmds:
+      - npx tsx watch app.ts
+
+  build:
+    desc: Build TypeScript to JavaScript
+    cmds:
+      - npx tsc
+
+  start:
+    desc: Run production server
+    cmds:
+      - node dist/app.js
+
+  migrate:up:
+    desc: Run all pending migrations
+    cmds:
+      - "NODE_OPTIONS='{{.TSX_LOADER}}' {{.SEQ}} db:migrate {{.SEQ_CONFIG}}"
+
+  migrate:down:
+    desc: Undo last migration
+    cmds:
+      - "NODE_OPTIONS='{{.TSX_LOADER}}' {{.SEQ}} db:migrate:undo {{.SEQ_CONFIG}}"
+
+  migrate:reset:
+    desc: Undo all migrations
+    cmds:
+      - "NODE_OPTIONS='{{.TSX_LOADER}}' {{.SEQ}} db:migrate:undo:all {{.SEQ_CONFIG}}"
+
+  migrate:status:
+    desc: Show current migration version
+    cmds:
+      - "NODE_OPTIONS='{{.TSX_LOADER}}' {{.SEQ}} db:migrate:status {{.SEQ_CONFIG}}"
+
+  migrate:seed:
+    desc: Run all seeders
+    cmds:
+      - "NODE_OPTIONS='{{.TSX_LOADER}}' {{.SEQ}} db:seed:all {{.SEQ_CONFIG}}"
+
+  migrate:seed:undo:
+    desc: Undo all seeders
+    cmds:
+      - "NODE_OPTIONS='{{.TSX_LOADER}}' {{.SEQ}} db:seed:undo:all {{.SEQ_CONFIG}}"
+
+  migrate:fresh:
+    desc: Reset and re-run all migrations
+    cmds:
+      - "NODE_OPTIONS='{{.TSX_LOADER}}' {{.SEQ}} db:migrate:undo:all {{.SEQ_CONFIG}}"
+      - "NODE_OPTIONS='{{.TSX_LOADER}}' {{.SEQ}} db:migrate {{.SEQ_CONFIG}}"
+
+  migrate:fresh:seed:
+    desc: Reset migrations and run seeders
+    cmds:
+      - "NODE_OPTIONS='{{.TSX_LOADER}}' {{.SEQ}} db:migrate:undo:all {{.SEQ_CONFIG}}"
+      - "NODE_OPTIONS='{{.TSX_LOADER}}' {{.SEQ}} db:migrate {{.SEQ_CONFIG}}"
+      - "NODE_OPTIONS='{{.TSX_LOADER}}' {{.SEQ}} db:seed:all {{.SEQ_CONFIG}}"

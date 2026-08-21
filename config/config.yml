@@ -1,0 +1,39 @@
+app:
+  mode: ${NODE_ENV}
+  port: ${PORT}
+  name: ${APP_NAME}
+  version: ${APP_VERSION}
+  description: ${APP_DESCRIPTION}
+
+auth:
+  jwt_secret: ${JWT_SECRET}
+  refresh_token_secret: ${JWT_REFRESH_SECRET}
+  token_expiration: ${JWT_ACCESS_EXPIRY}
+  refresh_token_expiration: ${JWT_REFRESH_EXPIRY}
+
+database:
+  driver: ${DB_DRIVER}
+  host: ${DB_HOST}
+  port: ${DB_PORT}
+  user: ${DB_USER}
+  password: ${DB_PASSWORD}
+  name: ${DB_NAME}
+  sslmode: ${DB_SSLMODE}
+  run_migration: ${RUN_MIGRATION}
+  pool:
+    max_idle: ${MAX_IDLE_CONNECTIONS}
+    max_open: ${MAX_OPEN_CONNECTIONS}
+    max_idle_time: ${MAX_IDLE_TIME}
+    max_lifetime: ${MAX_CONNECTION_LIFETIME}
+
+jwt:
+  secret: ${JWT_SECRET}
+  refresh_secret: ${JWT_REFRESH_SECRET}
+  access_expiry: ${JWT_ACCESS_EXPIRY}
+  refresh_expiry: ${JWT_REFRESH_EXPIRY}
+
+email:
+  service: ${EMAIL_SERVICE}
+  username: ${EMAIL_USERNAME}
+  password: ${EMAIL_PASSWORD}
+  from: ${EMAIL_FROM}
